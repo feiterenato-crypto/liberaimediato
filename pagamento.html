@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Confirmação PIX - BBlue Financeira</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --dark-text: #1a1a1a;
+            --medium-gray: #71717a;
+            --light-gray: #ddd;
+            --success-green: #28a745;
+            --dark-blue-hover: #0056b3;
+            --spacing-unit: 1rem;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+        .phone {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .header {
+            padding: var(--spacing-unit);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .back-button, .close-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            text-decoration: none;
+        }
+        .back-button { left: 10px; }
+        .close-button { right: 10px; }
+        .header-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        .header svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            stroke: var(--dark-text);
+            stroke-width: 2;
+        }
+        .content {
+            padding: 0 1.5rem;
+            flex-grow: 1;
+            padding-top: 1.5rem;
+        }
+        .main-title {
+            font-size: 1.625rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .conversion-message {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+        .highlight {
+            font-weight: 700;
+            color: var(--success-green);
+        }
+        .qr-code-section {
+            text-align: center;
+            padding: 1rem;
+            background-color: #f8f8f8;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .qr-code-section img {
+            width: 80%;
+            max-width: 200px;
+            height: auto;
+            border: 4px solid white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .payment-amount {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 0.25rem;
+        }
+        .payment-label {
+            font-size: 0.875rem;
+            color: var(--medium-gray);
+            margin-bottom: 1rem;
+        }
+        .footer {
+            padding: 1.5rem;
+            margin-top: auto;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: white;
+        }
+        .copy-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 1.125rem;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s, opacity 0.2s;
+            background-color: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+        .copy-button:hover, .copy-button:focus {
+            opacity: 0.8;
+        }
+        .copy-button.copied {
+            background-color: var(--success-green);
+            color: white;
+            border-color: var(--success-green);
+        }
+    </style>
+</head>
+<body>
+<div class="phone">
+    <div class="header">
+        <a href="#" class="back-button"> 
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </a>
+        <div class="header-title">Confirmação</div> 
+        <a href="#" class="close-button">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </a>
+    </div>
+    
+    <div class="content">
+        <h1 class="main-title">
+            Passo Final para Liberação Imediata!
+        </h1>
+
+        <p class="conversion-message">
+            ⚠️ Aviso Importante: Nosso sistema identificou um PONTO IMPORTANTE relacionado à sua pontuação de crédito (Score) em outras instituições. Para EVITAR o BLOQUEIO da sua liberação e GARANTIR que o dinheiro em sua conta seja liberado AGORA, é necessário um Ajuste de Credibilidade de <span class="highlight">R$ 27,89</span>. 
+            <br><br>
+            Este pagamento prioritário confirma seu compromisso com nossa instituição, garantindo que valor liberado de seu empréstimo possa ser ativado imediatamente. Após a liberação volte para opção *FAZER PIX* e volte a usar sua conta normalmente e transferir qualquer valor para outras instituiçôes que você deseja!
+        </p>
+
+        <div class="qr-code-section">
+            <div class="payment-label">Ajuste de Credibilidade (Pagamento PIX)</div>
+            <!-- QR Code de teste -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=00020126330014BR.GOV.BCB.PIX011112345678912345678901234567890203001" alt="QR Code PIX de teste">
+            <div class="payment-amount">R$ 27,89</div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <button type="button" class="copy-button" id="copyPixCode"> 
+            Copiar Código PIX (Copia e Cola)
+        </button>
+    </div>
+
+</div>
+<script>
+    const pixCode = '00020126330014BR.GOV.BCB.PIX011112345678912345678901234567890203001'; 
+    const copyButton = document.getElementById('copyPixCode');
+
+    copyButton.addEventListener('click', () => {
+        navigator.clipboard.writeText(pixCode).then(() => {
+            const originalText = copyButton.innerHTML;
+            
+            copyButton.classList.add('copied');
+            copyButton.innerHTML = '✅ Código Copiado! Cole no App do seu Banco.';
+
+            setTimeout(() => {
+                copyButton.classList.remove('copied');
+                copyButton.innerHTML = originalText;
+            }, 3000);
+
+        }).catch(err => {
+            console.error('Erro ao copiar:', err);
+            alert('Não foi possível copiar o código. Tente novamente ou use a função de leitura de QR Code.');
+        });
+    });
+</script>
+</body>
+</html>
